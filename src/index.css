@@ -195,6 +195,15 @@ h3 {
 .hills-far {
    height: 52%;
 }
+.hills-far path {
+   fill: #dfe3bf;
+}
+.hills-mid path {
+   fill: #b9cf9f;
+}
+.hills-near path {
+   fill: #8fb486;
+}
 .hills-mid {
    height: 40%;
 }
@@ -1355,7 +1364,7 @@ footer small .icon {
 .welcome-animals .animal-leon {
    width: 92px;
 }
-.welcome-card > p {
+.welcome-saludo {
    margin: 12px 0 0;
    color: var(--ink-soft);
 }
@@ -1366,7 +1375,7 @@ footer small .icon {
    color: var(--peach-deep);
    overflow-wrap: anywhere;
 }
-.welcome-card > span {
+.welcome-sub {
    display: block;
    margin: 0 auto 18px;
    font-size: 13px;
@@ -1562,4 +1571,730 @@ footer small .icon {
       opacity: 1;
       transform: none;
    }
+}
+
+/* ================================================================
+   PORTADAS EXTRA (noche · foto · letrero · jeep)
+   ================================================================ */
+
+/* ---- Noche ---- */
+.portada-noche .hero-sky {
+   background: linear-gradient(180deg, #1f2a4a 0%, #34406b 50%, #5a5d7d 85%);
+}
+.portada-noche .hero-sun {
+   background: radial-gradient(circle at 38% 38%, #fffbea, #f3e3b0);
+   box-shadow:
+      0 0 0 22px rgba(255, 246, 210, 0.12),
+      0 0 0 50px rgba(255, 246, 210, 0.06),
+      0 0 80px rgba(255, 240, 190, 0.5);
+}
+.portada-noche .hero-sun::after {
+   content: "";
+   position: absolute;
+   top: 24%;
+   left: 30%;
+   width: 18%;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   background: rgba(200, 185, 140, 0.4);
+   box-shadow: 60px 50px 0 6px rgba(200, 185, 140, 0.3);
+}
+.portada-noche .hills-far path {
+   fill: #46507a;
+}
+.portada-noche .hills-mid path {
+   fill: #36405f;
+}
+.portada-noche .hills-near path {
+   fill: #2a3249;
+}
+.portada-noche .acacia {
+   filter: brightness(0.35) saturate(0.6);
+}
+.portada-noche .animal {
+   filter: brightness(0.82) saturate(0.85);
+}
+.portada-noche .hero-tag {
+   background: #f6c667;
+   color: #2a3249;
+}
+.portada-noche h1 {
+   color: #ffe6a6;
+   text-shadow:
+      0 4px 0 #2a3249,
+      0 0 30px rgba(255, 220, 140, 0.55);
+}
+.portada-noche .hero-age,
+.portada-noche .hero-date,
+.hero-pretitulo {
+   color: #f3ead2;
+}
+.portada-noche .hero-content {
+   text-shadow: 0 2px 10px rgba(31, 42, 74, 0.8);
+}
+.hero-pretitulo {
+   margin: 0 0 8px;
+   font-family: "Fredoka", sans-serif;
+   font-size: 18px;
+   letter-spacing: 2px;
+}
+.estrellas,
+.luciernagas {
+   position: absolute;
+   inset: 0;
+   pointer-events: none;
+}
+.estrellas i {
+   position: absolute;
+   left: var(--x);
+   top: var(--y);
+   width: var(--s);
+   height: var(--s);
+   border-radius: 50%;
+   background: #fff8dc;
+   animation: titila 2.4s ease-in-out infinite;
+   animation-delay: var(--d);
+}
+.luciernagas {
+   z-index: 2;
+}
+.luciernagas i {
+   position: absolute;
+   left: var(--x);
+   bottom: calc(var(--y) / 2 + 4%);
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: #fff3a0;
+   box-shadow: 0 0 12px 4px rgba(255, 236, 120, 0.7);
+   animation: luciernaga 5s ease-in-out infinite;
+   animation-delay: var(--d);
+}
+@keyframes titila {
+   50% {
+      opacity: 0.25;
+      transform: scale(0.7);
+   }
+}
+@keyframes luciernaga {
+   0%,
+   100% {
+      opacity: 0.2;
+      transform: translate(0, 0);
+   }
+   50% {
+      opacity: 1;
+      transform: translate(18px, -26px);
+   }
+}
+
+/* ---- Foto ---- */
+.portada-foto .hero-content {
+   top: 9%;
+}
+.marco-hojas {
+   position: relative;
+   width: 230px;
+   aspect-ratio: 1;
+   margin: 0 auto 18px;
+}
+.marco-hoja {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 66px;
+   margin: -33px 0 0 -33px;
+   transform: rotate(var(--a)) translateY(-122px);
+}
+.marco-hoja .leaf {
+   display: block;
+   width: 100%;
+}
+.foto-cumple.foto-portada {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   animation: pop 0.8s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.marco-edad {
+   position: absolute;
+   right: -4px;
+   bottom: 6px;
+   display: grid;
+   place-items: center;
+   width: 62px;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   background: var(--peach-deep);
+   border: 4px solid #fff;
+   color: #fff;
+   font-family: "Fredoka", sans-serif;
+   font-size: 32px;
+   font-weight: 700;
+   box-shadow: 0 8px 18px rgba(122, 82, 54, 0.25);
+   animation: bob 3s ease-in-out infinite;
+}
+.portada-foto h1 {
+   font-size: 84px;
+}
+
+/* ---- Letrero ---- */
+.portada-letrero .hero-sky {
+   background:
+      radial-gradient(circle at 50% 35%, #e7f1d6 0%, transparent 60%),
+      linear-gradient(180deg, #cfe0b8 0%, #a9c296 100%);
+}
+.selva-hoja {
+   position: absolute;
+   width: 220px;
+   z-index: 1;
+   animation: mece 6s ease-in-out infinite;
+}
+.sh-1 {
+   top: -50px;
+   left: -60px;
+   transform: rotate(140deg);
+}
+.sh-2 {
+   top: -70px;
+   left: 14%;
+   width: 170px;
+   transform: rotate(190deg);
+   animation-delay: -2s;
+}
+.sh-3 {
+   top: -60px;
+   right: -50px;
+   transform: rotate(-140deg);
+   animation-delay: -1s;
+}
+.sh-4 {
+   top: -80px;
+   right: 18%;
+   width: 160px;
+   transform: rotate(170deg);
+   animation-delay: -3s;
+}
+.sh-5 {
+   bottom: -40px;
+   left: -70px;
+   transform: rotate(50deg);
+   animation-delay: -4s;
+}
+.sh-6 {
+   bottom: -50px;
+   right: -70px;
+   transform: rotate(-50deg);
+}
+@keyframes mece {
+   50% {
+      translate: 0 8px;
+   }
+}
+.letrero-colgante {
+   position: absolute;
+   top: 0;
+   left: 50%;
+   z-index: 3;
+   width: min(520px, 88vw);
+   padding-top: 24vh;
+   transform: translateX(-50%);
+   transform-origin: top center;
+   animation: columpio 5s ease-in-out infinite;
+}
+@keyframes columpio {
+   0%,
+   100% {
+      transform: translateX(-50%) rotate(-1.5deg);
+   }
+   50% {
+      transform: translateX(-50%) rotate(1.5deg);
+   }
+}
+.liana {
+   position: absolute;
+   top: 0;
+   width: 8px;
+   height: calc(24vh + 20px);
+   border-radius: 4px;
+   background: repeating-linear-gradient(
+      180deg,
+      #6d9a63 0 14px,
+      #4f7a55 14px 18px
+   );
+}
+.liana.izq {
+   left: 18%;
+}
+.liana.der {
+   right: 18%;
+}
+.letrero-tabla {
+   position: relative;
+   padding: 28px 22px 26px;
+   border-radius: 22px;
+   text-align: center;
+   background:
+      repeating-linear-gradient(
+         180deg,
+         transparent 0 38px,
+         rgba(90, 55, 30, 0.18) 38px 41px
+      ),
+      linear-gradient(180deg, #c99566, #a9744a);
+   border: 6px solid #7a5236;
+   box-shadow:
+      inset 0 0 0 3px rgba(255, 230, 190, 0.25),
+      0 22px 40px rgba(60, 40, 20, 0.3);
+}
+.letrero-tabla .hero-tag {
+   background: var(--leaf-deep);
+}
+.letrero-tabla h1 {
+   margin: 8px 0 0;
+   font-size: 96px;
+   line-height: 1;
+   font-weight: 700;
+   color: #fffaf0;
+   text-shadow: 0 5px 0 #7a5236;
+   overflow-wrap: anywhere;
+}
+.letrero-tabla .hero-age {
+   color: #fff3dc;
+}
+.letrero-tabla .hero-date {
+   color: #ffe6c2;
+}
+.letrero-mono {
+   position: absolute;
+   top: calc(24vh - 70px);
+   right: 4%;
+   width: 96px;
+   transform: rotate(12deg);
+}
+.selva-suelo {
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   z-index: 2;
+   display: flex;
+   justify-content: center;
+   align-items: flex-end;
+   gap: 3vw;
+   padding: 0 16px 18px;
+   background: linear-gradient(180deg, transparent, rgba(79, 122, 85, 0.45));
+}
+.selva-suelo .animal {
+   width: 120px;
+   animation: bob 3.2s ease-in-out infinite;
+}
+.selva-suelo .animal:nth-child(2) {
+   width: 140px;
+   animation-delay: -1s;
+}
+.selva-suelo .animal:nth-child(3) {
+   width: 100px;
+   animation-delay: -2s;
+}
+
+/* ---- Jeep ---- */
+.portada-jeep .hero-content {
+   top: 11%;
+}
+.camino {
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   height: 20%;
+   background:
+      repeating-linear-gradient(90deg, #fffaf0 0 46px, transparent 46px 96px)
+         0 55% / 100% 5px repeat-x,
+      #d8bf8f;
+   border-top: 6px solid #c9a774;
+   animation: carretera 1.1s linear infinite;
+}
+@keyframes carretera {
+   to {
+      background-position:
+         -96px 55%,
+         0 0;
+   }
+}
+.jeep-wrap {
+   position: absolute;
+   left: 50%;
+   bottom: 7%;
+   z-index: 3;
+   width: min(420px, 82vw);
+   transform: translateX(-50%);
+   animation: traqueteo 0.5s ease-in-out infinite alternate;
+}
+.jeep {
+   position: relative;
+   z-index: 2;
+   display: block;
+   width: 100%;
+}
+.jeep-rueda {
+   animation: girar 0.9s linear infinite;
+}
+@keyframes girar {
+   to {
+      transform: rotate(360deg);
+   }
+}
+@keyframes traqueteo {
+   to {
+      translate: 0 -4px;
+   }
+}
+.jeep-leon,
+.jeep-mono {
+   position: absolute;
+   z-index: 1;
+}
+.jeep-leon {
+   left: 32%;
+   bottom: 42%;
+   width: 31%;
+}
+.jeep-mono {
+   left: 9%;
+   bottom: 45%;
+   width: 22%;
+   transform: rotate(-10deg);
+}
+.polvo {
+   position: absolute;
+   left: -4%;
+   bottom: 4%;
+   width: 34px;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   background: rgba(216, 191, 143, 0.75);
+   animation: polvo 1.2s ease-out infinite;
+}
+.polvo.p2 {
+   animation-delay: -0.4s;
+}
+.polvo.p3 {
+   animation-delay: -0.8s;
+}
+@keyframes polvo {
+   from {
+      opacity: 0.9;
+      transform: scale(0.4);
+   }
+   to {
+      opacity: 0;
+      transform: translate(-70px, -20px) scale(1.6);
+   }
+}
+
+/* ================================================================
+   BIENVENIDAS EXTRA (binoculares · pasaporte · mapa · rugido)
+   ================================================================ */
+
+/* ---- Binoculares ---- */
+.bienvenida-binoculares .welcome-card {
+   border-color: #4f7a55;
+   background: linear-gradient(180deg, #fffaf0 55%, #eef4e2);
+}
+.binoculares {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   margin: 4px 0 6px;
+   animation: enfoca 3.5s ease-in-out infinite;
+}
+.lente {
+   position: relative;
+   display: grid;
+   place-items: end center;
+   width: 128px;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   overflow: hidden;
+   border: 10px solid #3b2a20;
+   background: radial-gradient(circle at 50% 30%, #fde9d4, #b9cf9f 75%);
+   box-shadow:
+      inset 0 0 22px rgba(0, 0, 0, 0.35),
+      0 8px 18px rgba(0, 0, 0, 0.2);
+}
+.lente::after {
+   content: "";
+   position: absolute;
+   top: 14%;
+   left: 20%;
+   width: 24%;
+   height: 14%;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.55);
+   transform: rotate(-30deg);
+}
+.lente .animal {
+   width: 82%;
+   margin-bottom: -8%;
+}
+.puente {
+   width: 22px;
+   height: 34px;
+   margin: 0 -4px;
+   border-radius: 6px;
+   background: #3b2a20;
+}
+@keyframes enfoca {
+   0%,
+   100% {
+      filter: blur(0);
+   }
+   8% {
+      filter: blur(2px);
+   }
+   16% {
+      filter: blur(0);
+   }
+}
+
+/* ---- Pasaporte ---- */
+.bienvenida-pasaporte .welcome-card {
+   padding-top: 0;
+   border: 0;
+   background:
+      repeating-linear-gradient(
+         180deg,
+         transparent 0 26px,
+         rgba(127, 167, 122, 0.12) 26px 27px
+      ),
+      #fffaf0;
+}
+.pasaporte-tapa {
+   position: relative;
+   margin: 0 -30px 6px;
+   padding: 18px 20px 22px;
+   background: linear-gradient(160deg, #4f7a55, #3d6345);
+   color: #f6ecd8;
+}
+.pasaporte-titulo {
+   display: block;
+   font-family: "Fredoka", sans-serif;
+   font-weight: 600;
+   font-size: 13px;
+   letter-spacing: 4px;
+   text-transform: uppercase;
+}
+.pasaporte-foto {
+   width: 96px;
+   margin: 12px auto 0;
+   padding: 8px;
+   border-radius: 14px;
+   background: #f6ecd8;
+   border: 3px solid #d8bf8f;
+}
+.pasaporte-foto .animal {
+   display: block;
+}
+.stamp.stamp-bienvenida {
+   right: 8%;
+   bottom: 12px;
+   --rot: -16deg;
+   font-size: 18px;
+   color: #fff3dc;
+   border-color: #fff3dc;
+   mix-blend-mode: normal;
+   background: rgba(196, 85, 63, 0.92);
+   animation: stamp 0.5s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+/* ---- Mapa ---- */
+.bienvenida-mapa .welcome-card {
+   border: 0;
+   border-radius: 10px;
+   background:
+      radial-gradient(circle at 15% 20%, rgba(185, 132, 87, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(185, 132, 87, 0.22), transparent 45%),
+      #f3e2bd;
+   box-shadow:
+      inset 0 0 40px rgba(122, 82, 54, 0.35),
+      0 25px 70px rgba(40, 30, 20, 0.35);
+}
+.mapa-ruta {
+   display: block;
+   width: 100%;
+   margin-bottom: 4px;
+}
+.mapa-camino {
+   animation: avanza 1.6s linear infinite;
+}
+@keyframes avanza {
+   to {
+      stroke-dashoffset: -34;
+   }
+}
+.mapa-x {
+   transform-box: fill-box;
+   transform-origin: center;
+   animation: late 1.4s ease-in-out infinite;
+}
+@keyframes late {
+   50% {
+      transform: scale(1.25);
+   }
+}
+.bienvenida-mapa .welcome-card h2 {
+   color: #7a5236;
+}
+
+/* ---- Rugido ---- */
+.bienvenida-rugido .welcome-card {
+   border-color: var(--sun);
+   overflow: hidden;
+}
+.rugido {
+   position: relative;
+   width: 150px;
+   margin: 14px auto 0;
+}
+.rugido .animal {
+   position: relative;
+   z-index: 1;
+   display: block;
+   width: 100%;
+   animation: rugir 2.4s ease-in-out infinite;
+}
+.rugido-rayos {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 340px;
+   aspect-ratio: 1;
+   margin: -170px 0 0 -170px;
+   border-radius: 50%;
+   background: repeating-conic-gradient(
+      rgba(246, 198, 103, 0.45) 0 10deg,
+      transparent 10deg 20deg
+   );
+   mask: radial-gradient(circle, #000 30%, transparent 70%);
+   -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
+   animation: girar 18s linear infinite;
+}
+.rugido-burbuja {
+   position: absolute;
+   z-index: 2;
+   top: -10px;
+   right: -62px;
+   padding: 6px 14px;
+   border-radius: 18px;
+   background: #fff;
+   border: 3px solid var(--peach-deep);
+   color: var(--peach-deep);
+   font-family: "Fredoka", sans-serif;
+   font-weight: 700;
+   font-size: 22px;
+   animation: rugir-burbuja 2.4s ease-in-out infinite;
+}
+@keyframes rugir {
+   0%,
+   60%,
+   100% {
+      transform: scale(1);
+   }
+   70% {
+      transform: scale(1.08) rotate(-3deg);
+   }
+   80% {
+      transform: scale(1.06) rotate(3deg);
+   }
+}
+@keyframes rugir-burbuja {
+   0%,
+   55% {
+      opacity: 0;
+      transform: rotate(10deg) scale(0.4);
+   }
+   70%,
+   92% {
+      opacity: 1;
+      transform: rotate(10deg) scale(1);
+   }
+   100% {
+      opacity: 0;
+      transform: rotate(10deg) scale(1);
+   }
+}
+
+@media (max-width: 760px) {
+   .portada-foto .hero-content {
+      top: 8%;
+   }
+   .marco-hojas {
+      width: 170px;
+   }
+   .marco-hoja {
+      width: 50px;
+      margin: -25px 0 0 -25px;
+      transform: rotate(var(--a)) translateY(-92px);
+   }
+   .marco-edad {
+      width: 48px;
+      font-size: 24px;
+   }
+   .portada-foto h1 {
+      font-size: 58px;
+   }
+   .selva-hoja {
+      width: 150px;
+   }
+   .sh-2,
+   .sh-4 {
+      width: 110px;
+   }
+   .letrero-tabla h1 {
+      font-size: 60px;
+   }
+   .letrero-mono {
+      width: 70px;
+      top: calc(24vh - 50px);
+   }
+   .selva-suelo .animal {
+      width: 84px;
+   }
+   .selva-suelo .animal:nth-child(2) {
+      width: 100px;
+   }
+   .selva-suelo .animal:nth-child(3) {
+      width: 72px;
+   }
+   .portada-jeep .hero-content {
+      top: 9%;
+   }
+   .jeep-wrap {
+      bottom: 9%;
+   }
+   .lente {
+      width: 108px;
+   }
+   .rugido-burbuja {
+      right: -36px;
+      font-size: 18px;
+   }
+}
+
+/* ---- Foto de fondo de la portada (config.imagenes.fondoPortada) ---- */
+.hero-fondo {
+   position: absolute;
+   inset: -6% 0 0;
+   background-size: cover;
+   background-position: 32% 60%;
+   mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+   pointer-events: none;
+}
+.portada-noche .hero-fondo {
+   mix-blend-mode: multiply;
+   filter: grayscale(0.6) brightness(0.8);
+}
+.portada-letrero .hero-fondo {
+   mix-blend-mode: multiply;
 }

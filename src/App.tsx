@@ -9,7 +9,12 @@ import {
    Leaf,
    Paw,
 } from "./animales";
-import { config } from "./config";
+import {
+   type ModoPortada,
+   type VarianteBienvenida,
+   bienvenidas,
+   config,
+} from "./config";
 
 declare global {
    interface Window {
@@ -80,6 +85,30 @@ const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE
 
 const galleryImages = config.galeria.fotos.map((f) => img(`galeria/${f}`));
 const hasMusic = config.youtubeVideoId.trim() !== "";
+
+/** Permite probar diseños desde la URL: ?bienvenida=mapa&portada=noche */
+const urlParams = new URLSearchParams(window.location.search);
+function elegir<T extends string>(
+   opciones: T[],
+   param: string | null,
+   porDefecto: T,
+   respaldo: T,
+): T {
+   if (opciones.includes(param as T)) return param as T;
+   return opciones.includes(porDefecto) ? porDefecto : respaldo;
+}
+const varianteBienvenida = elegir(
+   Object.keys(bienvenidas) as VarianteBienvenida[],
+   urlParams.get("bienvenida"),
+   config.bienvenidaActiva,
+   "clasica",
+);
+const modoPortada = elegir<ModoPortada>(
+   ["sabana", "noche", "foto", "letrero", "jeep"],
+   urlParams.get("portada"),
+   config.portada,
+   "sabana",
+);
 
 type ModalName = "welcome" | "rsvp" | "dress" | "tips" | "gifts" | null;
 
@@ -475,6 +504,384 @@ function Modal({
 }
 
 /* ------------------------------------------------------------------ */
+/* Portadas                                                            */
+/* ------------------------------------------------------------------ */
+
+const speed = (v: number) => ({ "--speed": v }) as React.CSSProperties;
+
+/** Jeep de expedición (SVG propio). */
+function Jeep() {
+   return (
+      <svg className="jeep" viewBox="0 0 340 190" aria-hidden="true">
+         {/* barra antivuelco */}
+         <path
+            d="M96 92 V40 Q96 30 106 30 H190 Q200 30 200 40 V92"
+            fill="none"
+            stroke="#7a5236"
+            strokeWidth={8}
+            strokeLinecap="round"
+         />
+         {/* carrocería */}
+         <path
+            d="M30 150 V112 Q30 92 52 92 H214 L236 70 H262 Q274 70 278 82 L292 112 Q312 114 314 132 V150 Z"
+            fill="#d8bf8f"
+            stroke="#7a5236"
+            strokeWidth={4}
+            strokeLinejoin="round"
+         />
+         {/* parabrisas */}
+         <path
+            d="M220 92 L240 74 H258 L250 92 Z"
+            fill="#cfe7ef"
+            stroke="#7a5236"
+            strokeWidth={3}
+         />
+         {/* franja */}
+         <rect x={30} y={118} width={284} height={14} fill="#4f7a55" />
+         <text
+            x={130}
+            y={129.5}
+            fontFamily="Fredoka, sans-serif"
+            fontWeight={700}
+            fontSize={12}
+            letterSpacing={4}
+            fill="#fffaf0"
+         >
+            SAFARI
+         </text>
+         {/* faro y llanta de repuesto */}
+         <circle cx={302} cy={124} r={7} fill="#f6c667" stroke="#7a5236" strokeWidth={3} />
+         <circle cx={22} cy={124} r={20} fill="#4a3b30" />
+         <circle cx={22} cy={124} r={9} fill="#b98457" />
+         {/* ruedas */}
+         {[84, 258].map((x) => (
+            <g key={x} className="jeep-rueda" style={{ transformOrigin: `${x}px 154px` }}>
+               <circle cx={x} cy={154} r={28} fill="#4a3b30" />
+               <circle cx={x} cy={154} r={13} fill="#d8bf8f" />
+               <path
+                  d={`M${x - 13} 154 H${x + 13} M${x} 141 V167`}
+                  stroke="#7a5236"
+                  strokeWidth={3}
+               />
+            </g>
+         ))}
+      </svg>
+   );
+}
+
+/** Puntos decorativos repartidos (estrellas, luciérnagas). */
+function Puntos({ className, n }: { className: string; n: number }) {
+   return (
+      <div className={className} aria-hidden="true">
+         {Array.from({ length: n }, (_, i) => (
+            <i
+               // biome-ignore lint/suspicious/noArrayIndexKey: decorativo
+               key={i}
+               style={
+                  {
+                     "--x": `${(i * 37 + 5) % 100}%`,
+                     "--y": `${(i * 23 + 4) % 60}%`,
+                     "--d": `${(i % 7) * -0.7}s`,
+                     "--s": `${2 + (i % 3)}px`,
+                  } as React.CSSProperties
+               }
+            />
+         ))}
+      </div>
+   );
+}
+
+/** Colinas y acacias de fondo (los colores cambian por CSS según la portada). */
+function Paisaje({ jirafa = true }: { jirafa?: boolean }) {
+   return (
+      <>
+         <svg
+            className="hero-hills hills-far parallax"
+            style={speed(0.1)}
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+         >
+            <path d="M0 190 C220 120 380 150 560 120 C760 86 900 160 1100 120 C1260 90 1360 110 1440 100 V320 H0Z" />
+         </svg>
+         <div className="hero-trees parallax" style={speed(0.2)}>
+            <Acacia className="tree-1" />
+            <Acacia className="tree-2" />
+            <Acacia className="tree-3" />
+         </div>
+         <svg
+            className="hero-hills hills-mid parallax"
+            style={speed(0.28)}
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+         >
+            <path d="M0 220 C200 170 360 230 600 190 C820 152 980 230 1200 196 C1320 178 1400 190 1440 186 V320 H0Z" />
+         </svg>
+         {jirafa && <Animal name="jirafa" className="hero-jirafa" />}
+         <svg
+            className="hero-hills hills-near"
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+         >
+            <path d="M0 250 C240 210 420 270 700 240 C960 212 1160 280 1440 236 V320 H0Z" />
+         </svg>
+      </>
+   );
+}
+
+function Portada({ modo }: { modo: ModoPortada }) {
+   const titulo = (
+      <>
+         <span className="hero-tag">{config.etiqueta}</span>
+         <h1>{config.nombre}</h1>
+         <p className="hero-age">{config.edadTexto}</p>
+         <p className="hero-date">{fechaCorta}</p>
+      </>
+   );
+
+   return (
+      <section className={`hero portada-${modo}`} id="inicio">
+         <div className="hero-sky" />
+         {config.imagenes.fondoPortada && (
+            <div
+               className="hero-fondo parallax"
+               aria-hidden="true"
+               style={
+                  {
+                     backgroundImage: `url("${img(config.imagenes.fondoPortada)}")`,
+                     opacity: config.imagenes.opacidadPortada,
+                     "--speed": 0.35,
+                  } as React.CSSProperties
+               }
+            />
+         )}
+
+         {(modo === "sabana" || modo === "noche") && (
+            <>
+               {modo === "noche" && <Puntos className="estrellas" n={30} />}
+               <div className="hero-sun parallax" style={speed(0.15)} />
+               <Paisaje />
+               <Animal name="leon" className="hero-leon" />
+               <Animal name="elefante" className="hero-elefante" />
+               <Animal name="cebra" className="hero-cebra" />
+               {modo === "noche" && <Puntos className="luciernagas" n={14} />}
+               <div className="hero-content">
+                  {modo === "noche" && (
+                     <p className="hero-pretitulo">Una noche salvaje con</p>
+                  )}
+                  {titulo}
+               </div>
+            </>
+         )}
+
+         {modo === "foto" && (
+            <>
+               <div className="hero-sun parallax" style={speed(0.15)} />
+               <Paisaje jirafa={false} />
+               <Animal name="leon" className="hero-leon" />
+               <Animal name="jirafa" className="hero-jirafa" />
+               <Animal name="mono" className="hero-cebra" />
+               <div className="hero-content">
+                  <div className="marco-hojas">
+                     {Array.from({ length: 10 }, (_, i) => (
+                        <span
+                           // biome-ignore lint/suspicious/noArrayIndexKey: decorativo
+                           key={i}
+                           className="marco-hoja"
+                           style={{ "--a": `${i * 36}deg` } as React.CSSProperties}
+                        >
+                           <Leaf color={i % 2 ? "#a9c296" : "#7fa77a"} />
+                        </span>
+                     ))}
+                     <FotoCumple className="foto-portada" />
+                     <span className="marco-edad">{config.edad}</span>
+                  </div>
+                  {titulo}
+               </div>
+            </>
+         )}
+
+         {modo === "letrero" && (
+            <>
+               {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <Leaf
+                     key={n}
+                     className={`selva-hoja sh-${n}`}
+                     color={["#7fa77a", "#4f7a55", "#a9c296"][n % 3]}
+                  />
+               ))}
+               <div className="letrero-colgante">
+                  <span className="liana izq" aria-hidden="true" />
+                  <span className="liana der" aria-hidden="true" />
+                  <div className="letrero-tabla">{titulo}</div>
+                  <Animal name="mono" className="letrero-mono" />
+               </div>
+               <div className="selva-suelo" aria-hidden="true">
+                  <Animal name="elefante" />
+                  <Animal name="leon" />
+                  <Animal name="cebra" />
+               </div>
+            </>
+         )}
+
+         {modo === "jeep" && (
+            <>
+               <div className="hero-sun parallax" style={speed(0.15)} />
+               <Paisaje />
+               <div className="camino" aria-hidden="true" />
+               <div className="hero-content">{titulo}</div>
+               <div className="jeep-wrap">
+                  <Animal name="leon" className="jeep-leon" />
+                  <Animal name="mono" className="jeep-mono" />
+                  <Jeep />
+                  <span className="polvo p1" />
+                  <span className="polvo p2" />
+                  <span className="polvo p3" />
+               </div>
+            </>
+         )}
+      </section>
+   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Bienvenidas                                                         */
+/* ------------------------------------------------------------------ */
+
+function Bienvenida({
+   variante,
+   invitado,
+   entrar,
+}: {
+   variante: VarianteBienvenida;
+   invitado: Invitado | null;
+   entrar: (conMusica: boolean) => void;
+}) {
+   const textos = bienvenidas[variante];
+   const nombreInvitado = invitado
+      ? `${invitado.nombre} ${invitado.apellidos}`.trim()
+      : "";
+   const t = (texto: string) =>
+      texto
+         .split("{nombre}")
+         .join(config.nombre)
+         .split("{invitado}")
+         .join(nombreInvitado);
+
+   return (
+      <div
+         className={`modal-backdrop welcome bienvenida-${variante}`}
+         role="presentation"
+      >
+         <div
+            className="modal-card welcome-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="welcome-title"
+         >
+            {variante === "clasica" && (
+               <div className="welcome-animals" aria-hidden="true">
+                  <Animal name="elefante" />
+                  <Animal name="leon" />
+                  <Animal name="mono" />
+               </div>
+            )}
+
+            {variante === "binoculares" && (
+               <div className="binoculares" aria-hidden="true">
+                  <div className="lente">
+                     <Animal name="leon" />
+                  </div>
+                  <span className="puente" />
+                  <div className="lente">
+                     <Animal name="cebra" />
+                  </div>
+               </div>
+            )}
+
+            {variante === "pasaporte" && (
+               <div className="pasaporte-tapa" aria-hidden="true">
+                  <span className="pasaporte-titulo">
+                     Pasaporte de explorador
+                  </span>
+                  <div className="pasaporte-foto">
+                     <Animal name="mono" />
+                  </div>
+                  <Stamp className="stamp-bienvenida">Admitido</Stamp>
+               </div>
+            )}
+
+            {variante === "mapa" && (
+               <svg className="mapa-ruta" viewBox="0 0 300 120" aria-hidden="true">
+                  <g fill="#a9c296">
+                     <ellipse cx={70} cy={30} rx={24} ry={10} />
+                     <ellipse cx={196} cy={102} rx={32} ry={11} />
+                  </g>
+                  <path
+                     className="mapa-camino"
+                     d="M24 100 C70 40 110 110 160 70 S236 24 264 40"
+                     fill="none"
+                     stroke="#c96f47"
+                     strokeWidth={4}
+                     strokeDasharray="8 9"
+                     strokeLinecap="round"
+                  />
+                  <path
+                     className="mapa-x"
+                     d="M258 28 L282 52 M282 28 L258 52"
+                     stroke="#c4553f"
+                     strokeWidth={6}
+                     strokeLinecap="round"
+                  />
+                  <g
+                     transform="translate(26 26)"
+                     fill="none"
+                     stroke="#7a5236"
+                     strokeWidth={2}
+                  >
+                     <circle r={13} />
+                     <path d="M0 -18 L4 0 L0 18 L-4 0 Z" fill="#7a5236" />
+                  </g>
+               </svg>
+            )}
+
+            {variante === "rugido" && (
+               <div className="rugido" aria-hidden="true">
+                  <span className="rugido-rayos" />
+                  <span className="rugido-burbuja">¡ROAR!</span>
+                  <Animal name="leon" />
+               </div>
+            )}
+
+            <p className="welcome-saludo">
+               {t(invitado ? textos.saludoInvitado : textos.saludo)}
+            </p>
+            <h2 id="welcome-title">{config.nombre}</h2>
+            <span className="welcome-sub">{t(textos.subtitulo)}</span>
+            {hasMusic ? (
+               <>
+                  <Button onClick={() => entrar(true)}>
+                     {textos.botonConMusica}
+                  </Button>
+                  <button
+                     type="button"
+                     className="text-button"
+                     onClick={() => entrar(false)}
+                  >
+                     {textos.botonSinMusica}
+                  </button>
+               </>
+            ) : (
+               <Button onClick={() => entrar(false)}>{textos.botonEntrar}</Button>
+            )}
+         </div>
+      </div>
+   );
+}
+
+/* ------------------------------------------------------------------ */
 /* App                                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -643,64 +1050,7 @@ function App() {
          )}
 
          {/* ---------------- PORTADA ---------------- */}
-         <section className="hero" id="inicio">
-            <div className="hero-sky" />
-            <div className="hero-sun parallax" style={{ "--speed": 0.15 } as React.CSSProperties} />
-            <svg
-               className="hero-hills hills-far parallax"
-               style={{ "--speed": 0.1 } as React.CSSProperties}
-               viewBox="0 0 1440 320"
-               preserveAspectRatio="none"
-               aria-hidden="true"
-            >
-               <path
-                  fill="#dfe3bf"
-                  d="M0 190 C220 120 380 150 560 120 C760 86 900 160 1100 120 C1260 90 1360 110 1440 100 V320 H0Z"
-               />
-            </svg>
-            <div
-               className="hero-trees parallax"
-               style={{ "--speed": 0.2 } as React.CSSProperties}
-            >
-               <Acacia className="tree-1" />
-               <Acacia className="tree-2" />
-               <Acacia className="tree-3" />
-            </div>
-            <svg
-               className="hero-hills hills-mid parallax"
-               style={{ "--speed": 0.28 } as React.CSSProperties}
-               viewBox="0 0 1440 320"
-               preserveAspectRatio="none"
-               aria-hidden="true"
-            >
-               <path
-                  fill="#b9cf9f"
-                  d="M0 220 C200 170 360 230 600 190 C820 152 980 230 1200 196 C1320 178 1400 190 1440 186 V320 H0Z"
-               />
-            </svg>
-            <Animal name="jirafa" className="hero-jirafa" />
-            <svg
-               className="hero-hills hills-near"
-               viewBox="0 0 1440 320"
-               preserveAspectRatio="none"
-               aria-hidden="true"
-            >
-               <path
-                  fill="#8fb486"
-                  d="M0 250 C240 210 420 270 700 240 C960 212 1160 280 1440 236 V320 H0Z"
-               />
-            </svg>
-            <Animal name="leon" className="hero-leon" />
-            <Animal name="elefante" className="hero-elefante" />
-            <Animal name="cebra" className="hero-cebra" />
-
-            <div className="hero-content">
-               <span className="hero-tag">{config.etiqueta}</span>
-               <h1>{config.nombre}</h1>
-               <p className="hero-age">{config.edadTexto}</p>
-               <p className="hero-date">{fechaCorta}</p>
-            </div>
-         </section>
+         <Portada modo={modoPortada} />
 
          <div className="content">
             {/* ---------------- INTRO ---------------- */}
@@ -1043,49 +1393,19 @@ function App() {
                   <a href="#celebracion">Agendar celebración</a>
                </nav>
                <small>
-                  Desarrollado con <Icon name="heart" /> por{" "}
-                  <b>{config.creditos}</b>
+                  Invitación hecha con 💗 por{" "}
+                  <b>Invitarte</b>
                </small>
             </footer>
          </div>
 
          {/* ---------------- BIENVENIDA ---------------- */}
          {modal === "welcome" && (
-            <div className="modal-backdrop welcome" role="presentation">
-               <div
-                  className="modal-card welcome-card"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="welcome-title"
-               >
-                  <div className="welcome-animals" aria-hidden="true">
-                     <Animal name="elefante" />
-                     <Animal name="leon" />
-                     <Animal name="mono" />
-                  </div>
-                  <p>¡Hola, explorador! Bienvenid@ a la aventura de</p>
-                  <h2 id="welcome-title">{config.nombre}</h2>
-                  {hasMusic ? (
-                     <>
-                        <span>La música de fondo es parte de la expedición</span>
-                        <Button onClick={() => enter(true)}>
-                           ENTRAR CON MÚSICA
-                        </Button>
-                        <button
-                           type="button"
-                           className="text-button"
-                           onClick={() => enter(false)}
-                        >
-                           Entrar sin música
-                        </button>
-                     </>
-                  ) : (
-                     <Button onClick={() => enter(false)}>
-                        ¡COMENZAR LA AVENTURA!
-                     </Button>
-                  )}
-               </div>
-            </div>
+            <Bienvenida
+               variante={varianteBienvenida}
+               invitado={invitado}
+               entrar={enter}
+            />
          )}
          {modal && modal !== "welcome" && (
             <Modal

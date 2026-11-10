@@ -9,6 +9,25 @@ y paisaje) son **SVG originales** hechos para esta invitación (`src/animales.ts
 Tipografías: [Fredoka](https://fonts.google.com/specimen/Fredoka) y
 [Nunito](https://fonts.google.com/specimen/Nunito) (Google Fonts, SIL Open Font License).
 
+## Foto de fondo de la portada (Unsplash License)
+
+| Archivo | Autor | Fuente |
+|---|---|---|
+| `img/fondo-portada.jpg` | Justin Lane | [Unsplash](https://unsplash.com/photos/giraffe-walking-on-golden-savanna-fzsJesR92jE) |
+| `img/foto-cumple.jpg` (de ejemplo, recortada) | Philip White | [Unsplash](https://unsplash.com/photos/a-little-boy-with-a-smile-on-his-face-j7lY1mTEiBs) |
+
+## Fotos de ejemplo de la galería (Unsplash License)
+
+Son solo de muestra: reemplázalas por las fotos reales de Gael.
+
+| Archivo | Autor | Fuente |
+|---|---|---|
+| `img/galeria/1.jpg` | Jorge Ibanez | [Unsplash](https://unsplash.com/photos/shallow-focus-photography-of-toddler-blowing-cake-candles-cK6ixOQx1fI) |
+| `img/galeria/2.jpg` | john renzzel | [Unsplash](https://unsplash.com/photos/children-celebrating-a-birthday-party-with-balloons-and-cake-uFE1OelerPk) |
+| `img/galeria/3.jpg` | Adi Goldstein | [Unsplash](https://unsplash.com/photos/selective-focus-photography-of-assorted-color-balloons-Hli3R6LKibo) |
+| `img/galeria/4.jpg` | john renzzel | [Unsplash](https://unsplash.com/photos/children-blowing-out-birthday-candles-with-mascot-jTt61FUJ95s) |
+| `img/galeria/5.jpg` | Jose Marroquin | [Unsplash](https://unsplash.com/photos/a-long-table-set-for-a-party-with-pink-decorations-u_FetM6CuPo) |
+
 ## Alternativa opcional: stickers en acuarela (CC0)
 
 Encontrados vía [Openverse](https://openverse.org). Son de dominio público (CC0), pero
