@@ -185,6 +185,16 @@ export const config = {
     * Imágenes opcionales en public/img/ (ver public/img/LEEME.txt).
     * Si no existen, se usan los animalitos ilustrados incluidos.
     */
+   /**
+    * Aviso flotante "Demo · Personalizada · Cotízala" (esquina inferior izquierda).
+    * Ponlo en activo: false en la invitación real del cliente.
+    */
+   demo: {
+      activo: true,
+      paquete: "Personalizada",
+      cotizarUrl: "https://invitarte-peru.com/#cotiza",
+   },
+
    imagenes: {
       /** Foto del cumpleañero/a (marco redondo de la intro y fondo de "Comparte tus fotos"). */
       fotoCumple: "foto-cumple.jpg",

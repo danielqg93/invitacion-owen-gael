@@ -1031,6 +1031,14 @@ function App() {
 
    return (
       <main style={mainStyle}>
+         {config.demo.activo && (
+            <div className="demo-aviso">
+               <span>Demo · {config.demo.paquete}</span>
+               <a href={config.demo.cotizarUrl} target="_top">
+                  Cotízala
+               </a>
+            </div>
+         )}
          {musicOn && hasMusic && (
             <>
                <div className="hidden-music-player" aria-hidden="true">
