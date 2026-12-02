@@ -169,6 +169,7 @@ export const config = {
       subtitulo: "Los mejores recuerdos de mi expedición por la vida",
       /** Archivos dentro de public/img/galeria/. Si la lista está vacía, la sección se oculta. */
       fotos: [
+         "0.jpeg",
          "1.jpeg",
          "2.jpeg",
          "3.jpeg",
