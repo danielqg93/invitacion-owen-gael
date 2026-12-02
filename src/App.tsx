@@ -25,6 +25,7 @@ import {
    obtenerCodigoDeHash,
    obtenerInvitadoLocal,
 } from "./invitados";
+import { SafariGame } from "./SafariGame";
 
 declare global {
    interface Window {
@@ -1408,6 +1409,9 @@ function App() {
                   </span>
                </div>
             )}
+
+            {/* ---------------- MINI JUEGO ---------------- */}
+            <SafariGame />
 
             {/* ---------------- FIESTA ---------------- */}
             <section className="party" id="fiesta">

@@ -28,6 +28,7 @@ const ANCLAS_SECCION = new Set([
    "CELEBRACION",
    "ITINERARIO",
    "GALERIA",
+   "JUEGO",
    "FIESTA",
    "PANEL",
 ]);
