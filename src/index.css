@@ -3062,3 +3062,253 @@ footer small .icon {
       width: 64px;
    }
 }
+
+/* ================================================================
+   MINI JUEGO: ENCUENTRA A LOS 5 ANIMALITOS
+   ================================================================ */
+.eg-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   flex-wrap: wrap;
+   margin-bottom: 12px;
+}
+.eg-counter {
+   display: flex;
+   flex-direction: column;
+   padding: 6px 14px;
+   border-radius: 14px;
+   background: var(--sand);
+}
+.eg-counter span {
+   font-size: 11px;
+   font-weight: 800;
+   letter-spacing: 1.5px;
+   text-transform: uppercase;
+   color: var(--ink-soft);
+}
+.eg-counter strong {
+   font-family: "Fredoka", sans-serif;
+   font-size: 20px;
+   color: var(--wood-deep);
+}
+.eg-mini-collection {
+   margin: 0;
+   gap: 6px;
+}
+.eg-medal {
+   width: 40px;
+   height: 40px;
+   padding: 4px;
+}
+.eg-medal .animal {
+   width: 28px;
+}
+.eg-progress-fill {
+   background: linear-gradient(90deg, var(--leaf-soft), var(--leaf), var(--leaf-deep));
+}
+.eg-toast {
+   margin: 0 0 14px;
+   padding: 8px 14px;
+   border-radius: 14px;
+   background: #eef6df;
+   color: var(--leaf-deep);
+   text-align: center;
+   font-size: 14px;
+   animation: pop 0.25s ease;
+}
+.eg-grid {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 12px;
+}
+.eg-spot {
+   position: relative;
+   width: calc(33.333% - 8px);
+   min-width: 132px;
+   height: 136px;
+   padding: 0;
+   border: 2px solid var(--leaf-soft);
+   border-radius: 20px;
+   background: linear-gradient(180deg, #f3f9e7 0%, #e1edd0 100%);
+   overflow: hidden;
+   cursor: pointer;
+   touch-action: manipulation;
+   transition:
+      transform 0.18s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+}
+.eg-spot:not(.is-found):hover {
+   transform: translateY(-2px);
+   border-color: var(--leaf);
+   box-shadow: 0 8px 18px -12px rgba(79, 122, 85, 0.5);
+}
+.eg-spot.is-found {
+   cursor: default;
+   border-color: var(--sun);
+   background: linear-gradient(180deg, #fffdf4 0%, #f8edd1 100%);
+}
+.eg-animal-wrap {
+   position: absolute;
+   inset: 8px 6px 8px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 4px;
+   opacity: 0;
+   transform: scale(0.55) translateY(16px);
+   transition:
+      opacity 0.35s ease 0.08s,
+      transform 0.42s cubic-bezier(0.2, 1.35, 0.4, 1) 0.08s;
+}
+.eg-spot.is-found .eg-animal-wrap {
+   opacity: 1;
+   transform: scale(1) translateY(0);
+}
+.eg-animal {
+   width: 78px;
+}
+.eg-caption {
+   font-family: "Fredoka", sans-serif;
+   font-size: 13px;
+   color: var(--wood-deep);
+}
+.eg-cover {
+   position: absolute;
+   inset: 0;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   pointer-events: none;
+}
+.eg-leaf-half {
+   position: absolute;
+   width: 112px;
+   transition:
+      transform 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.38s ease;
+}
+.eg-leaf-left {
+   left: -18px;
+   transform: rotate(-28deg);
+   animation: eg-rustle-l 2.6s ease-in-out infinite;
+}
+.eg-leaf-right {
+   right: -18px;
+   transform: rotate(28deg) scaleX(-1);
+   animation: eg-rustle-r 2.6s ease-in-out infinite;
+}
+.eg-spot:nth-child(2n) .eg-leaf-left,
+.eg-spot:nth-child(2n) .eg-leaf-right {
+   animation-delay: -0.9s;
+}
+.eg-spot:nth-child(3n) .eg-leaf-left,
+.eg-spot:nth-child(3n) .eg-leaf-right {
+   animation-delay: -1.7s;
+}
+.eg-spot.is-found .eg-leaf-left {
+   animation: none;
+   transform: translate(-92px, 16px) rotate(-65deg);
+   opacity: 0;
+}
+.eg-spot.is-found .eg-leaf-right {
+   animation: none;
+   transform: translate(92px, 16px) rotate(65deg) scaleX(-1);
+   opacity: 0;
+}
+@keyframes eg-rustle-l {
+   0%,
+   100% {
+      transform: rotate(-28deg);
+   }
+   50% {
+      transform: rotate(-22deg) translateX(2px);
+   }
+}
+@keyframes eg-rustle-r {
+   0%,
+   100% {
+      transform: rotate(28deg) scaleX(-1);
+   }
+   50% {
+      transform: rotate(22deg) scaleX(-1) translateX(-2px);
+   }
+}
+.eg-clue {
+   position: relative;
+   z-index: 2;
+   width: 34px;
+   height: 34px;
+   border-radius: 50%;
+   display: grid;
+   place-items: center;
+   background: rgba(255, 250, 240, 0.92);
+   border: 2px solid var(--wood);
+   color: var(--wood-deep);
+   font-family: "Fredoka", sans-serif;
+   font-size: 19px;
+   font-weight: 700;
+   box-shadow: 0 4px 10px rgba(74, 59, 48, 0.18);
+   transition:
+      opacity 0.2s ease,
+      transform 0.25s ease;
+}
+.eg-spot.is-found .eg-clue {
+   opacity: 0;
+   transform: scale(0.4);
+}
+.eg-spark {
+   position: absolute;
+   top: 8px;
+   right: 10px;
+   font-size: 18px;
+   pointer-events: none;
+   animation: pop 0.45s ease;
+}
+.eg-win {
+   position: relative;
+   margin-top: 18px;
+   padding: 20px 14px 10px;
+   border-top: 2px dashed var(--khaki);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   text-align: center;
+   gap: 10px;
+   animation: pop 0.4s ease;
+}
+.eg-win h3 {
+   margin: 0;
+   font-size: 26px;
+   color: var(--leaf-deep);
+}
+.eg-seal {
+   display: inline-block;
+   padding: 6px 16px;
+   border-radius: 10px;
+   border: 2.5px dashed var(--stamp);
+   color: var(--stamp);
+   font-family: "Fredoka", sans-serif;
+   font-size: 14px;
+   font-weight: 700;
+   letter-spacing: 2px;
+   transform: rotate(-3deg);
+   background: rgba(196, 85, 63, 0.08);
+}
+@media (max-width: 480px) {
+   .eg-header {
+      justify-content: center;
+   }
+   .eg-spot {
+      width: calc(50% - 6px);
+      min-width: 0;
+      height: 122px;
+   }
+   .eg-animal {
+      width: 68px;
+   }
+}

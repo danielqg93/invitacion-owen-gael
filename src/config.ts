@@ -92,6 +92,9 @@ export const bienvenidas: Record<VarianteBienvenida, Bienvenida> = {
  * ------------------------------------------------------------ */
 export type ModoPortada = "sabana" | "noche" | "foto" | "letrero" | "jeep";
 
+/** Mini juego activo: "encuentra" (5 animalitos) o "fotografico" (20s tocando animalitos). */
+export type ModoJuego = "encuentra" | "fotografico";
+
 export const config = {
    /** Nombre del cumpleañero/a tal como aparece en grande. */
    nombre: "Owen Gael",
@@ -109,6 +112,9 @@ export const config = {
 
    /** Diseño de la portada (ver arriba). */
    portada: "jeep" as ModoPortada, // TODO elige uno
+
+   /** Mini juego mostrado en la invitación ("encuentra" o "fotografico"). También sirve ?juego=fotografico */
+   juegoActivo: "encuentra" as ModoJuego,
 
    /** Texto bajo el nombre. Se calcula según la edad, pero puedes escribir otro. */
    edadTexto: EDAD === 1 ? "Mi primer añito" : `Mis ${EDAD} añitos`,

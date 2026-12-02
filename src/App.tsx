@@ -9,11 +9,13 @@ import {
    Paw,
 } from "./animales";
 import {
+   type ModoJuego,
    type ModoPortada,
    type VarianteBienvenida,
    bienvenidas,
    config,
 } from "./config";
+import { EncuentraAnimalesGame } from "./EncuentraAnimalesGame";
 import {
    enviarConfirmacion,
    obtenerInvitadoRemoto,
@@ -119,6 +121,12 @@ const modoPortada = elegir<ModoPortada>(
    urlParams.get("portada"),
    config.portada,
    "sabana",
+);
+const modoJuego = elegir<ModoJuego>(
+   ["encuentra", "fotografico"],
+   urlParams.get("juego"),
+   config.juegoActivo,
+   "encuentra",
 );
 
 type ModalName = "welcome" | "rsvp" | "dress" | "tips" | "gifts" | null;
@@ -1411,7 +1419,11 @@ function App() {
             )}
 
             {/* ---------------- MINI JUEGO ---------------- */}
-            <SafariGame />
+            {modoJuego === "fotografico" ? (
+               <SafariGame />
+            ) : (
+               <EncuentraAnimalesGame />
+            )}
 
             {/* ---------------- FIESTA ---------------- */}
             <section className="party" id="fiesta">
