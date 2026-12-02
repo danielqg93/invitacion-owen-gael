@@ -131,8 +131,7 @@ export const config = {
    lugar: "RW VIDA",
    direccion: "Av. San Martín 241",
    referencia: "Referencia: a 3 casas del colegio San Miguel",
-   mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=RW+VIDA+Av+San+Martin+241",
+   mapsUrl: "https://maps.app.goo.gl/vaCCdteeXyEG3hVz5?g_st=aw",
 
    /**
     * ID del video de YouTube para la música de fondo
@@ -166,10 +165,22 @@ export const config = {
    },
 
    galeria: {
-      titulo: "Mi álbum de aventuras", // TODO
+      titulo: "Mi álbum de aventuras",
       subtitulo: "Los mejores recuerdos de mi expedición por la vida",
       /** Archivos dentro de public/img/galeria/. Si la lista está vacía, la sección se oculta. */
-      fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"] as string[], // TODO fotos reales de Gael
+      fotos: [
+         "1.jpeg",
+         "2.jpeg",
+         "3.jpeg",
+         "4.jpeg",
+         "5.jpeg",
+         "6.jpeg",
+         "7.jpeg",
+         "8.jpeg",
+         "9.jpeg",
+         "10.jpeg",
+         "11.jpeg",
+      ] as string[],
    },
 
    fotos: {
