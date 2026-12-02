@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/animales.tsx","./src/config.ts","./src/main.tsx","./src/vite-env.d.ts","./vite.config.ts"],"version":"5.6.3"}
+{"root":["./src/app.tsx","./src/panel.tsx","./src/animales.tsx","./src/api.ts","./src/config.ts","./src/invitados.ts","./src/main.tsx","./src/vite-env.d.ts","./vite.config.ts"],"version":"5.6.3"}

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import invitados from "../db/invitados.json";
 import itinerario from "../db/itinerario.json";
 import {
    ANIMALES,
@@ -15,6 +14,17 @@ import {
    bienvenidas,
    config,
 } from "./config";
+import {
+   enviarConfirmacion,
+   obtenerInvitadoRemoto,
+   tieneApiRemota,
+} from "./api";
+import {
+   type Invitado,
+   nombreCompleto,
+   obtenerCodigoDeHash,
+   obtenerInvitadoLocal,
+} from "./invitados";
 
 declare global {
    interface Window {
@@ -122,31 +132,13 @@ type IconName =
    | "camera"
    | "heart";
 
-type Invitado = {
-   nombre: string;
-   apellidos: string;
-   codigoInvitacion: string;
-};
-
 type ItinerarioItem = {
    hour: string;
    event: string;
    animal?: AnimalName;
 };
 
-const invitadosRegistrados = invitados as Invitado[];
 const eventos = itinerario as ItinerarioItem[];
-
-function obtenerInvitado(): Invitado | null {
-   const hash = window.location.hash.replace(/^#\/?/, "").trim();
-   const codigo = hash.split("/").filter(Boolean)[0] || "";
-   if (!codigo) return null;
-   return (
-      invitadosRegistrados.find(
-         (i) => i.codigoInvitacion.toUpperCase() === codigo.toUpperCase(),
-      ) ?? null
-   );
-}
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                               */
@@ -363,27 +355,6 @@ function Stamp({
    );
 }
 
-async function enviarConfirmacion(body: {
-   nombre: string;
-   asistira: boolean;
-   mensaje: FormDataEntryValue | null;
-}) {
-   const endpoint = config.rsvpEndpoint;
-   const isAppsScript = endpoint.includes("script.google.com");
-   const response = await fetch(endpoint, {
-      method: "POST",
-      // Google Apps Script no permite CORS: se envía "a ciegas".
-      mode: isAppsScript ? "no-cors" : "cors",
-      headers: {
-         "Content-Type": isAppsScript
-            ? "text/plain;charset=utf-8"
-            : "application/json",
-      },
-      body: JSON.stringify(body),
-   });
-   if (!isAppsScript && !response.ok) throw new Error("No se pudo guardar");
-}
-
 /* ------------------------------------------------------------------ */
 /* Modales                                                             */
 /* ------------------------------------------------------------------ */
@@ -397,9 +368,18 @@ function Modal({
    close: () => void;
    invitado: Invitado | null;
 }) {
+   const [nombre, setNombre] = useState(
+      invitado ? nombreCompleto(invitado) : "",
+   );
+   const [asistira, setAsistira] = useState<boolean | null>(null);
+   const [mensaje, setMensaje] = useState("");
    const [status, setStatus] = useState<
       "idle" | "saving" | "success" | "error"
    >("idle");
+
+   useEffect(() => {
+      if (invitado) setNombre(nombreCompleto(invitado));
+   }, [invitado]);
    const info = {
       rsvp: { title: "Únete a la expedición", animal: "leon" as AnimalName },
       dress: { title: "Vestimenta", animal: "jirafa" as AnimalName },
@@ -414,6 +394,15 @@ function Modal({
       },
       gifts: config.modales.regalos,
    };
+   const whatsappConfirmUrl = config.rsvp.whatsapp.trim()
+      ? `https://wa.me/${config.rsvp.whatsapp.trim()}?text=${encodeURIComponent(
+           `¡Hola! Soy ${nombre.trim() || "___"} y ${
+              asistira === false
+                 ? "lamentablemente no podré ir"
+                 : "confirmo mi asistencia"
+           } al cumpleaños de ${config.nombre}. 🦁`,
+        )}`
+      : "";
 
    return (
       <div className="modal-backdrop" role="presentation" onMouseDown={close}>
@@ -434,33 +423,55 @@ function Modal({
                <form
                   onSubmit={async (e) => {
                      e.preventDefault();
+                     if (asistira === null || !nombre.trim()) return;
                      setStatus("saving");
-                     const formElement = e.currentTarget;
-                     const form = new FormData(formElement);
                      try {
                         await enviarConfirmacion({
-                           nombre: invitado
-                              ? `${invitado.nombre} ${invitado.apellidos}`.trim()
-                              : "Invitado sin código",
-                           asistira: form.get("asistira") === "si",
-                           mensaje: form.get("mensaje"),
+                           codigo: invitado?.codigoInvitacion ?? "",
+                           nombre: nombre.trim(),
+                           asistira,
+                           mensaje: mensaje.trim(),
                         });
                         setStatus("success");
-                        formElement.reset();
                         window.setTimeout(close, 3500);
                      } catch {
                         setStatus("error");
                      }
                   }}
                >
+                  <label>
+                     Nombre *
+                     <input
+                        type="text"
+                        name="nombre"
+                        value={nombre}
+                        onChange={(e) => setNombre(e.target.value)}
+                        placeholder="Tu nombre completo"
+                        required
+                        readOnly={Boolean(invitado)}
+                     />
+                  </label>
                   <fieldset>
                      <legend>¿Vienes a la aventura? *</legend>
                      <label className="choice">
-                        <input type="radio" name="asistira" value="si" required />
+                        <input
+                           type="radio"
+                           name="asistira"
+                           value="si"
+                           checked={asistira === true}
+                           onChange={() => setAsistira(true)}
+                           required
+                        />
                         <span>¡Sí, ahí estaré!</span>
                      </label>
                      <label className="choice">
-                        <input type="radio" name="asistira" value="no" />
+                        <input
+                           type="radio"
+                           name="asistira"
+                           value="no"
+                           checked={asistira === false}
+                           onChange={() => setAsistira(false)}
+                        />
                         <span>No podré ir</span>
                      </label>
                   </fieldset>
@@ -468,12 +479,21 @@ function Modal({
                      Mensaje para {config.cumpleanero} (opcional)
                      <textarea
                         name="mensaje"
+                        value={mensaje}
+                        onChange={(e) => setMensaje(e.target.value)}
                         placeholder="Déjale un mensaje lleno de cariño"
                      />
                   </label>
-                  <Button type="submit">
-                     {status === "saving" ? "ENVIANDO..." : "CONFIRMAR"}
-                  </Button>
+                  <div className="rsvp-actions">
+                     <Button type="submit">
+                        {status === "saving" ? "ENVIANDO..." : "CONFIRMAR"}
+                     </Button>
+                     {whatsappConfirmUrl && (
+                        <Button href={whatsappConfirmUrl} variant="light">
+                           CONFIRMAR POR WHATSAPP
+                        </Button>
+                     )}
+                  </div>
                   {status === "error" && (
                      <p className="form-status error" role="alert">
                         No se pudo guardar. Inténtalo nuevamente.
@@ -753,10 +773,12 @@ function Portada({ modo }: { modo: ModoPortada }) {
 function Bienvenida({
    variante,
    invitado,
+   cargandoInvitado,
    entrar,
 }: {
    variante: VarianteBienvenida;
    invitado: Invitado | null;
+   cargandoInvitado: boolean;
    entrar: (conMusica: boolean) => void;
 }) {
    const textos = bienvenidas[variante];
@@ -856,7 +878,9 @@ function Bienvenida({
             )}
 
             <p className="welcome-saludo">
-               {t(invitado ? textos.saludoInvitado : textos.saludo)}
+               {cargandoInvitado
+                  ? "Preparando tu invitación…"
+                  : t(invitado ? textos.saludoInvitado : textos.saludo)}
             </p>
             <h2 id="welcome-title">{config.nombre}</h2>
             <span className="welcome-sub">{t(textos.subtitulo)}</span>
@@ -885,9 +909,57 @@ function Bienvenida({
 /* App                                                                 */
 /* ------------------------------------------------------------------ */
 
+function leerInvitadoCache(codigo: string): Invitado | null {
+   if (!codigo) return null;
+   try {
+      const guardado = JSON.parse(
+         sessionStorage.getItem(`invitado-cache-${codigo}`) || "null",
+      );
+      if (guardado && typeof guardado.nombre === "string") {
+         return guardado as Invitado;
+      }
+      return null;
+   } catch {
+      return null;
+   }
+}
+
 function App() {
-   const invitado = obtenerInvitado();
+   const [codigoInicial] = useState(() => obtenerCodigoDeHash());
+   const [invitado, setInvitado] = useState<Invitado | null>(
+      () => obtenerInvitadoLocal() ?? leerInvitadoCache(obtenerCodigoDeHash()),
+   );
+   const [cargandoInvitado, setCargandoInvitado] = useState(
+      () =>
+         Boolean(codigoInicial) &&
+         tieneApiRemota() &&
+         !obtenerInvitadoLocal() &&
+         !leerInvitadoCache(codigoInicial),
+   );
    const [modal, setModal] = useState<ModalName>("welcome");
+
+   useEffect(() => {
+      if (!codigoInicial || !tieneApiRemota()) return;
+      let activo = true;
+      obtenerInvitadoRemoto(codigoInicial).then((remoto) => {
+         if (!activo) return;
+         if (remoto) {
+            setInvitado(remoto);
+            try {
+               sessionStorage.setItem(
+                  `invitado-cache-${codigoInicial}`,
+                  JSON.stringify(remoto),
+               );
+            } catch {
+               // noop
+            }
+         }
+         setCargandoInvitado(false);
+      });
+      return () => {
+         activo = false;
+      };
+   }, [codigoInicial]);
    const [welcomeClosed, setWelcomeClosed] = useState(false);
    const [slide, setSlide] = useState<number | null>(null);
    const touchStartX = useRef<number | null>(null);
@@ -1402,7 +1474,14 @@ function App() {
                </nav>
                <small>
                   Invitación hecha con 💗 por{" "}
-                  <b>Invitarte</b>
+                  <a
+                     className="pie-creditos"
+                     href={config.creditosUrl}
+                     target="_blank"
+                     rel="noreferrer"
+                  >
+                     <b>{config.creditos}</b>
+                  </a>
                </small>
             </footer>
          </div>
@@ -1412,6 +1491,7 @@ function App() {
             <Bienvenida
                variante={varianteBienvenida}
                invitado={invitado}
+               cargandoInvitado={cargandoInvitado}
                entrar={enter}
             />
          )}

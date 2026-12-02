@@ -29,6 +29,7 @@ function confirmationsApi(
             "db",
             "confirmarAsistencia.json",
          );
+         const codigo = String(payload.codigo || "").trim();
          const nombre = String(payload.nombre || "Invitado sin código").trim();
          const mensaje = String(payload.mensaje || "").trim();
 
@@ -48,6 +49,7 @@ function confirmationsApi(
          }
 
          confirmaciones.push({
+            codigo,
             nombre,
             asistira: payload.asistira,
             mensaje,
@@ -72,7 +74,7 @@ function confirmationsApi(
 
 // https://vite.dev/config/
 export default defineConfig({
-   base: process.env.VITE_BASE_PATH || "/invitacion-safary/",
+   base: process.env.VITE_BASE_PATH || "/",
    plugins: [
       react(),
       {

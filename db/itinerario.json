@@ -1,10 +1,11 @@
 [
     { "hour": "03:00 pm", "event": "Llegada al campamento", "animal": "jirafa" },
-    { "hour": "03:30 pm", "event": "Taller de pequeños exploradores", "animal": "mono" },
-    { "hour": "04:00 pm", "event": "Desfile de animales", "animal": "cebra" },
+    { "hour": "03:30 pm", "event": "Pinta caritas y globoflexia", "animal": "mono" },
+    { "hour": "04:15 pm", "event": "Ingreso del explorador", "animal": "leon" },
     { "hour": "04:30 pm", "event": "Show en la selva", "animal": "elefante" },
-    { "hour": "05:15 pm", "event": "Snacks del oasis", "animal": "jirafa" },
-    { "hour": "05:45 pm", "event": "La hora salvaje", "animal": "leon" },
-    { "hour": "06:15 pm", "event": "Piñata en la selva", "animal": "mono" },
-    { "hour": "06:30 pm", "event": "Torta y canción alrededor de la fogata", "animal": "leon" }
+    { "hour": "05:30 pm", "event": "Snacks del oasis", "animal": "cebra" },
+    { "hour": "06:00 pm", "event": "Hora salvaje", "animal": "mono" },
+    { "hour": "07:00 pm", "event": "Piñata en la selva", "animal": "jirafa" },
+    { "hour": "07:15 pm", "event": "Torta y canción alrededor de la fogata", "animal": "leon" },
+    { "hour": "07:30 pm", "event": "Entrega de sorpresas", "animal": "elefante" }
 ]

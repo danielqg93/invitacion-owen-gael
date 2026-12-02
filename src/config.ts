@@ -94,7 +94,7 @@ export type ModoPortada = "sabana" | "noche" | "foto" | "letrero" | "jeep";
 
 export const config = {
    /** Nombre del cumpleañero/a tal como aparece en grande. */
-   nombre: "Gael",
+   nombre: "Owen Gael",
 
    edad: EDAD,
 
@@ -118,20 +118,21 @@ export const config = {
 
    /**
     * Fecha y hora de inicio. OJO: el mes empieza en 0 (0 = enero, 11 = diciembre).
-    * Ejemplo: new Date(2027, 2, 20, 15, 0) = 20 de marzo 2027, 3:00 pm.
+    * 14 de diciembre de 2026, 3:00 pm.
     */
-   fechaEvento: new Date(2027, 2, 20, 15, 0), // TODO
+   fechaEvento: new Date(2026, 11, 14, 15, 0),
 
    /** Duración aproximada en horas (para el botón "Agendar" de Google Calendar). */
-   duracionHoras: 4,
+   duracionHoras: 5,
 
    /** Frase principal de la introducción. */
    frase: "Prepara tus binoculares, ajusta tu sombrero y únete a la expedición más salvaje del año.",
 
-   lugar: "Nombre del local", // TODO
-   direccion: "Dirección del local", // TODO
-   referencia: "Referencia: cerca de...", // TODO (deja "" para ocultarla)
-   mapsUrl: "https://maps.google.com", // TODO link de Google Maps
+   lugar: "RW VIDA",
+   direccion: "Av. San Martín 241",
+   referencia: "Referencia: a 3 casas del colegio San Miguel",
+   mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=RW+VIDA+Av+San+Martin+241",
 
    /**
     * ID del video de YouTube para la música de fondo
@@ -140,12 +141,29 @@ export const config = {
    youtubeVideoId: "1VuGSU2qy80", // "Hakuna Matata" (El Rey León, latino)
 
    /**
-    * Dónde se guardan las confirmaciones de asistencia.
-    * - "/api/confirmaciones": funciona en local (bun run dev) y en Netlify.
-    * - Para GitHub Pages usa la URL de tu propio Google Apps Script
-    *   (https://script.google.com/macros/s/.../exec).
+    * URL del Google Apps Script (ver google-apps-script/INSTRUCCIONES.md).
+    * Conecta en tiempo real: invitados, mensaje de WhatsApp y confirmaciones (RSVP).
     */
+   apiUrl:
+      "https://script.google.com/macros/s/AKfycbwwl5XVzoVJJUXV1T1yVCJm_KTxL-t1S3v7YcBEZx2kGFbtqOQXCudShRGePFKuO7I3/exec",
+
+   /** Respaldo local para confirmaciones cuando `apiUrl` está vacío. */
    rsvpEndpoint: "/api/confirmaciones",
+
+   rsvp: {
+      /** Número de WhatsApp con código de país (sin + ni espacios). Deja "" para ocultar el botón. */
+      whatsapp: "",
+   },
+
+   panel: {
+      /** Clave para abrir el panel de invitados (#/panel). */
+      clave: "owengael1",
+      /** Prefijo interno para guardar borradores locales en el navegador. */
+      prefijoCodigo: "SAF",
+      /** Mensaje que se arma para enviar cada invitación por WhatsApp. */
+      mensaje:
+         "¡Hola, {nombre}! 🦁🌿 Estás invitado al cumpleaños de {cumpleanero}. Abre tu invitación aquí: {link}",
+   },
 
    galeria: {
       titulo: "Mi álbum de aventuras", // TODO
@@ -180,18 +198,15 @@ export const config = {
 
    /** Créditos del pie de página. */
    creditos: "Invitarte",
+   creditosUrl: "https://invitarte-peru.com",
 
    /**
-    * Imágenes opcionales en public/img/ (ver public/img/LEEME.txt).
-    * Si no existen, se usan los animalitos ilustrados incluidos.
-    */
-   /**
-    * Aviso flotante "Demo · Personalizada · Cotízala" (esquina inferior izquierda).
+    * Aviso flotante "Demo · Mágica · Cotízala" (esquina inferior izquierda).
     * Ponlo en activo: false en la invitación real del cliente.
     */
    demo: {
-      activo: true,
-      paquete: "Personalizada",
+      activo: false,
+      paquete: "Mágica",
       cotizarUrl: "https://invitarte-peru.com/#cotiza",
    },
 

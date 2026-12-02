@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 type Confirmacion = {
+   codigo: string;
    nombre: string;
    asistira: boolean;
    mensaje: string;
@@ -26,6 +27,7 @@ export default async (event: NetlifyEvent) => {
 
    try {
       const payload = JSON.parse(event.body || "{}");
+      const codigo = String(payload.codigo || "").trim();
       const nombre = String(payload.nombre || "Invitado sin código").trim();
       const mensaje = String(payload.mensaje || "").trim();
       const asistira = payload.asistira;
@@ -40,6 +42,7 @@ export default async (event: NetlifyEvent) => {
       }
 
       const confirmacion: Confirmacion = {
+         codigo,
          nombre,
          asistira,
          mensaje,
