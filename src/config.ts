@@ -143,7 +143,9 @@ export const config = {
     * ID del video de YouTube para la música de fondo
     * (lo que va después de "watch?v=" en el link). Deja "" para no usar música.
     */
-   youtubeVideoId: "1VuGSU2qy80", // "Hakuna Matata" (El Rey León, latino)
+   youtubeVideoId: "I_eqRr7hK5Y",
+   /** Segundo desde el cual inicia (y vuelve a repetir) la canción. */
+   youtubeStartSeconds: 60,
 
    /**
     * URL del Google Apps Script (ver google-apps-script/INSTRUCCIONES.md).

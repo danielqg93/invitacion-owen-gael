@@ -40,14 +40,15 @@ declare global {
                videoId?: string;
                playerVars?: Record<string, number | string>;
                events?: {
-                  onReady?: (event: {
-                     target: { playVideo: () => void; pauseVideo: () => void };
+                  onReady?: (event: { target: YTPlayer }) => void;
+                  onStateChange?: (event: {
+                     data: number;
+                     target: YTPlayer;
                   }) => void;
-                  onStateChange?: (event: { data: number }) => void;
                };
             },
          ) => YTPlayer;
-         PlayerState?: { PLAYING: number; PAUSED: number };
+         PlayerState?: { ENDED: number; PLAYING: number; PAUSED: number };
       };
       onYouTubeIframeAPIReady?: () => void;
    }
@@ -56,6 +57,7 @@ declare global {
 type YTPlayer = {
    playVideo: () => void;
    pauseVideo: () => void;
+   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
    destroy: () => void;
 };
 
@@ -1050,23 +1052,30 @@ function App() {
       const setupPlayer = () => {
          const container = document.getElementById("music-player-container");
          if (!container || !window.YT?.Player) return;
+         const startSec = Math.max(0, config.youtubeStartSeconds || 0);
          playerRef.current = new window.YT.Player(container, {
             height: "1",
             width: "1",
             videoId: config.youtubeVideoId,
             playerVars: {
                autoplay: isMusicPlaying ? 1 : 0,
-               loop: 1,
-               playlist: config.youtubeVideoId,
+               start: startSec,
                controls: 0,
                rel: 0,
                playsinline: 1,
             },
             events: {
                onReady: (event) => {
+                  if (startSec > 0) event.target.seekTo(startSec, true);
                   if (isMusicPlaying) event.target.playVideo();
+                  else event.target.pauseVideo();
                },
                onStateChange: (event) => {
+                  if (event.data === window.YT?.PlayerState?.ENDED) {
+                     event.target.seekTo(startSec, true);
+                     event.target.playVideo();
+                     return;
+                  }
                   setIsMusicPlaying(
                      event.data === window.YT?.PlayerState?.PLAYING,
                   );
